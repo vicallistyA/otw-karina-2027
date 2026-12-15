@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090b10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta id="meta-app-title" name="apple-mobile-web-app-title" content="otw karina 2027" />
+  <title>otw karina 2027</title>
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="" />
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="" />
+  <link id="dynamic-manifest" rel="manifest" href="" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #090b10;
+      background-image:
+        radial-gradient(circle at 12% 6%, rgba(220, 38, 38, 0.28) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(29, 78, 216, 0.30) 0%, transparent 45%),
+        linear-gradient(175deg, #090b10 0%, #0d1324 55%, #140912 100%);
+      background-attachment: fixed;
+      color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    .spidey-header {
+      background: linear-gradient(135deg, rgba(185, 28, 28, 0.92) 0%, rgba(15, 23, 42, 0.96) 50%, rgba(29, 78, 216, 0.92) 100%);
+      box-shadow: 0 12px 30px -10px rgba(220, 38, 38, 0.45), 0 8px 24px -10px rgba(29, 78, 216, 0.45);
+    }
+    .spidey-btn {
+      background: linear-gradient(135deg, #dc2626 0%, #1d4ed8 100%);
+    }
+    .glass-card {
+      background: rgba(16, 22, 37, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .step-done .step-title {
+      text-decoration: line-through;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 antialiased selection:bg-red-600 selection:text-white">
+
+  <!-- Toast & Undo Notification Box -->
+  <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- Hidden File Input for Photos -->
+  <input type="file" id="global-photo-input" accept="image/*" class="hidden" onchange="handlePhotoSelected(event)" />
+
+  <div class="max-w-md mx-auto px-3.5 pt-3.5">
+
+    <!-- HEADER PROFILE & CUSTOMIZABLE TITLE -->
+    <header class="spidey-header rounded-3xl p-4 border border-white/15 mb-3.5 relative overflow-hidden">
+      <div class="flex items-center justify-between gap-3">
+        <div onclick="openProfileModal()" class="flex items-center gap-3 min-w-0 cursor-pointer group flex-1">
+          <div class="relative w-13 h-13 w-12 h-12 rounded-full overflow-hidden border-2 border-red-400/80 shadow-md shrink-0 bg-slate-900">
+            <img id="header-app-avatar" src="" alt="Profile" class="w-full h-full object-cover" />
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <h1 id="header-app-title" class="text-base font-black tracking-tight text-white truncate">otw karina 2027</h1>
+              <svg class="w-3.5 h-3.5 text-red-200/80 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z"/></svg>
+            </div>
+            <p id="header-app-subtitle" class="text-[11px] text-blue-100/90 truncate">1-Year Glow Up &amp; Routine Tracker</p>
+            <p id="header-date" class="text-[10px] text-slate-300/80 truncate mt-0.5"></p>
+          </div>
+        </div>
+        <button onclick="playBellSound(true)" class="p-2.5 rounded-2xl bg-black/40 hover:bg-black/60 border border-white/15 text-white shrink-0 active:scale-95 transition" title="Tes Suara Pengingat">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg>
+        </button>
+      </div>
+
+      <!-- Compact Progress Stats -->
+      <div class="grid grid-cols-2 gap-2 mt-3.5">
+        <div class="bg-black/40 rounded-2xl px-3 py-2 border border-white/10">
+          <div class="flex justify-between text-[11px] font-bold">
+            <span class="text-slate-300">Step Hari Ini</span>
+            <span id="stat-step-text" class="text-red-300">0/0</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-800 rounded-full mt-1.5 overflow-hidden">
+            <div id="stat-step-bar" class="h-full bg-red-500 rounded-full transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="bg-black/40 rounded-2xl px-3 py-2 border border-white/10">
+          <div class="flex justify-between text-[11px] font-bold">
+            <span class="text-slate-300">Produk Aktif</span>
+            <span id="stat-owned-text" class="text-blue-300">0/0</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-800 rounded-full mt-1.5 overflow-hidden">
+            <div id="stat-owned-bar" class="h-full bg-blue-500 rounded-full transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- IN-APP REMINDER BANNER -->
+    <div id="reminder-banner" class="hidden mb-3.5 rounded-2xl p-3 bg-gradient-to-r from-red-950/95 to-blue-950/95 border border-red-500/60 flex items-center justify-between gap-2.5 shadow-xl">
+      <div class="min-w-0">
+        <p class="text-[10px] font-extrabold text-red-300 uppercase tracking-wider">Pengingat Jadwal (<span id="rem-time-tag">07:30</span>)</p>
+        <p id="rem-msg-text" class="text-xs text-white font-semibold truncate mt-0.5">Ada step yang belum selesai.</p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="jumpToDueSchedule()" class="px-2.5 py-1.5 rounded-xl bg-red-600 text-[11px] font-bold text-white">Buka</button>
+        <button onclick="snoozeReminder()" class="px-2 py-1.5 rounded-xl bg-white/10 text-[11px] text-slate-300">15m</button>
+      </div>
+    </div>
+
+    <!-- ================= TAB 1: STEP & PANDUAN ================= -->
+    <section id="view-step" class="tab-view space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-extrabold text-white">Step &amp; Panduan</h2>
+          <p class="text-[11px] text-slate-400">Ketuk kartu untuk membaca detail aturan pakai</p>
+        </div>
+        <div class="flex gap-1.5">
+          <button onclick="resetDailyChecks()" class="px-2.5 py-1.5 rounded-xl bg-slate-800/90 border border-white/10 text-[11px] font-semibold text-slate-300">Reset Hari Ini</button>
+          <button onclick="openItemModal('Sudah Dibeli')" class="spidey-btn px-3 py-1.5 rounded-xl text-[11px] font-bold text-white shadow">+ Tambah Produk</button>
+        </div>
+      </div>
+
+      <!-- Schedule Filter Pills -->
+      <div id="step-time-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+      <!-- List Step Cards / Guides -->
+      <div id="step-cards-list" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ================= TAB 2: WISHLIST & STATUS ================= -->
+    <section id="view-wishlist" class="tab-view hidden space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-extrabold text-white">Wishlist &amp; Status Barang</h2>
+          <p id="wishlist-total-budget" class="text-[11px] text-blue-300 font-semibold">Estimasi Belum Beli / Habis: Rp0</p>
+        </div>
+        <button onclick="openItemModal('Belum Beli')" class="spidey-btn px-3 py-1.5 rounded-xl text-[11px] font-bold text-white shadow">+ Wishlist</button>
+      </div>
+
+      <!-- Custom Category Sub-tabs + Add Category Button -->
+      <div class="flex items-center gap-1.5">
+        <div id="wishlist-cat-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5 flex-1"></div>
+        <button onclick="openCategoryModal()" class="px-2.5 py-1.5 rounded-2xl bg-slate-800 border border-blue-500/40 text-[11px] font-bold text-blue-300 whitespace-nowrap shrink-0">
+          + Kategori
+        </button>
+      </div>
+
+      <!-- Priority & Status Filter Pills -->
+      <div class="space-y-1.5">
+        <p class="text-[11px] font-bold text-red-300 px-0.5">Filter Prioritas &amp; Status:</p>
+        <div id="kloter-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+      </div>
+
+      <!-- Priority Guide Banner -->
+      <div id="kloter-summary-banner" class="glass-card rounded-2xl p-3 border-l-4 border-red-500 text-xs"></div>
+
+      <!-- Wishlist Product List -->
+      <div id="wishlist-cards-list" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ================= TAB 3: JADWAL & PROFIL ================= -->
+    <section id="view-settings" class="tab-view hidden space-y-3.5">
+
+      <!-- Profile & App Name Customization -->
+      <div class="glass-card rounded-3xl p-4 space-y-3 border-l-4 border-red-500">
+        <div class="flex items-center gap-3">
+          <img id="settings-icon-preview" src="" alt="Profile" class="w-16 h-16 rounded-full object-cover border-2 border-blue-500 shadow-lg shrink-0 bg-slate-900" />
+          <div class="min-w-0 flex-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-red-400">Profil &amp; Nama Aplikasi</span>
+            <h3 id="settings-title-preview" class="text-sm font-extrabold text-white truncate">otw karina 2027</h3>
+            <p id="settings-subtitle-preview" class="text-[11px] text-slate-300 truncate mt-0.5">1-Year Glow Up &amp; Routine Tracker</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="openProfileModal()" class="spidey-btn py-2.5 px-3 rounded-xl text-xs font-extrabold text-white shadow">
+            Edit Nama &amp; Judul
+          </button>
+          <button onclick="triggerAppIconUpload()" class="py-2.5 px-3 rounded-xl bg-slate-800 border border-white/15 text-xs font-bold text-slate-200">
+            Ganti Foto Profil
+          </button>
+        </div>
+        <p class="text-[11px] text-slate-400 leading-relaxed">
+          Setelah mengganti foto profil dan nama aplikasi, gunakan menu <strong class="text-slate-200">Tambahkan ke layar utama</strong> di browser HP agar ikon layar utama ikut terpasang.
+        </p>
+      </div>
+
+      <!-- Custom Schedule & Reminder Settings -->
+      <div class="glass-card rounded-3xl p-4 space-y-3 border-l-4 border-blue-500">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-extrabold text-white">Jadwal &amp; Pengingat</h3>
+            <p class="text-[11px] text-slate-400">Atur jam pengingat atau ekspor ke kalender HP</p>
+          </div>
+          <button onclick="requestNotifPermission()" class="text-[11px] font-bold text-blue-200 bg-blue-950/90 border border-blue-500/40 px-2.5 py-1.5 rounded-xl shrink-0">
+            Izin Notifikasi
+          </button>
+        </div>
+        <div class="p-2.5 rounded-2xl bg-blue-950/35 border border-blue-500/25 text-[11px] text-slate-300 leading-relaxed">
+          Browser HP hanya membunyikan alarm saat web terbuka. Tekan tombol <strong class="text-blue-300">Kalender (.ics)</strong> pada tiap jadwal di bawah untuk memasang alarm harian di aplikasi Kalender HP agar tetap berbunyi walau browser ditutup.
+        </div>
+        <div id="schedule-settings-list" class="space-y-2"></div>
+      </div>
+
+      <!-- Backup & Restore -->
+      <div class="glass-card rounded-3xl p-4 space-y-2.5">
+        <h3 class="text-xs font-extrabold text-white">Cadangkan Data &amp; Foto (1 Tahun)</h3>
+        <p class="text-[11px] text-slate-400">Salin kode backup ke catatan HP agar semua data, foto produk, dan status aman selama setahun.</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="copyBackupJSON()" class="py-2 rounded-xl bg-blue-600/25 border border-blue-500/40 text-xs font-bold text-blue-200">Salin JSON</button>
+          <button onclick="openRestoreModal()" class="py-2 rounded-xl bg-slate-800 border border-white/10 text-xs font-bold text-slate-200">Restore JSON</button>
+        </div>
+        <button onclick="resetAllFactory()" class="w-full py-1.5 text-[11px] font-semibold text-red-400">Reset Semua Data ke Awal</button>
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#090b10]/95 backdrop-blur-xl border-t border-white/10 px-4 py-2">
+    <div class="max-w-md mx-auto grid grid-cols-3 gap-2">
+      <button onclick="switchTab('step')" data-nav="step" class="nav-tab py-2 rounded-2xl flex flex-col items-center justify-center bg-red-600/20 text-red-400 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span class="text-[11px] font-extrabold mt-1">Step &amp; Panduan</span>
+      </button>
+      <button onclick="switchTab('wishlist')" data-nav="wishlist" class="nav-tab py-2 rounded-2xl flex flex-col items-center justify-center text-slate-400 hover:text-white transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/></svg>
+        <span class="text-[11px] font-extrabold mt-1">Wishlist</span>
+      </button>
+      <button onclick="switchTab('settings')" data-nav="settings" class="nav-tab py-2 rounded-2xl flex flex-col items-center justify-center text-slate-400 hover:text-white transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span class="text-[11px] font-extrabold mt-1">Jadwal &amp; Profil</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL: EDIT PROFILE & APP TITLE -->
+  <div id="modal-profile" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
+    <div class="bg-[#0f172a] border border-white/15 rounded-3xl w-full max-w-md p-4 space-y-3">
+      <div class="flex justify-between items-center">
+        <h3 class="text-sm font-extrabold text-white">Edit Profil &amp; Nama Aplikasi</h3>
+        <button onclick="closeModal('modal-profile')" class="w-7 h-7 rounded-full bg-white/10 text-slate-300 text-xs font-bold">X</button>
+      </div>
+      <form onsubmit="saveProfileForm(event)" class="space-y-3">
+        <div class="flex items-center gap-3 p-2.5 rounded-2xl bg-slate-900 border border-white/10">
+          <img id="modal-profile-preview" src="" alt="Preview" class="w-14 h-14 rounded-full object-cover border-2 border-red-500 shrink-0" />
+          <div class="space-y-1.5">
+            <button type="button" onclick="triggerAppIconUpload()" class="px-3 py-1.5 rounded-xl bg-blue-600/30 border border-blue-500/40 text-xs font-bold text-blue-200">
+              Pilih Foto dari Galeri
+            </button>
+            <button type="button" onclick="resetDefaultAppIcon()" class="block text-[11px] text-slate-400 hover:text-white">
+              Gunakan Avatar Default
+            </button>
+          </div>
+        </div>
+        <div>
+          <label class="text-[11px] font-semibold text-slate-300">Nama Aplikasi / Judul Utama *</label>
+          <input type="text" id="input-app-title" required maxlength="36" placeholder="otw karina 2027" class="w-full mt-1 rounded-xl bg-slate-900 border border-white/15 px-3 py-2 text-xs text-white focus:border-red-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="text-[11px] font-semibold text-slate-300">Subjudul / Target</label>
+          <input type="text" id="input-app-subtitle" maxlength="50" placeholder="1-Year Glow Up & Routine Tracker" class="w-full mt-1 rounded-xl bg-slate-900 border border-white/15 px-3 py-2 text-xs text-white focus:border-red-500 focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full spidey-btn py-2.5 rounded-xl text-xs font-extrabold text-white shadow-lg">
+          Simpan Profil
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD CUSTOM WISHLIST CATEGORY -->
+  <div id="modal-category" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#0f172a] border border-white/15 rounded-3xl w-full max-w-sm p-4 space-y-3">
+      <div class="flex justify-between items-center">
+        <h3 class="text-sm font-extrabold text-white">Tambah Kategori Wishlist</h3>
+        <button onclick="closeModal('modal-category')" class="w-7 h-7 rounded-full bg-white/10 text-slate-300 text-xs font-bold">X</button>
+      </div>
+      <form onsubmit="saveNewCategory(event)" class="space-y-3">
+        <div>
+          <label class="text-[11px] font-semibold text-slate-300">Nama Kategori Baru *</label>
+          <input type="text" id="input-new-category" required maxlength="24" placeholder="Contoh: Makeup, Parfum, Aksesoris" class="w-full mt-1 rounded-xl bg-slate-900 border border-white/15 px-3 py-2 text-xs text-white focus:border-red-500 focus:outline-none" />
+        </div>
+        <div id="custom-categories-manage" class="space-y-1.5"></div>
+        <button type="submit" class="w-full spidey-btn py-2.5 rounded-xl text-xs font-extrabold text-white shadow-lg">
+          Tambah Kategori
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT PRODUCT ITEM -->
+  <div id="modal-item" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
+    <div class="bg-[#0f172a] border border-white/15 rounded-3xl w-full max-w-md p-4 space-y-3 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center">
+        <h3 id="modal-item-title" class="text-sm font-extrabold text-white">Tambah Produk</h3>
+        <button onclick="closeModal('modal-item')" class="w-7 h-7 rounded-full bg-white/10 text-slate-300 text-xs font-bold">X</button>
+      </div>
+      <form onsubmit="saveItemForm(event)" class="space-y-2.5">
+        <input type="hidden" id="form-item-id" value="" />
+
+        <div>
+          <label class="text-[11px] font-semibold text-slate-300">Nama Produk *</label>
+          <input type="text" id="form-name" required placeholder="Contoh: Cushion / Blush / Sunscreen" class="w-full mt-1 rounded-xl bg-slate-900 border border-white/15 px-3 py-2 text-xs text-white focus:border-red-500 focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-[11px] font-semibold text-slate-300">Kategori</label>
+            <select id="form-category" class="w-full mt-1 rounded-xl bg-slate-900 border border-white/15 px-2.5 py-2 text-xs text-white"></select>
+          </div>
+          <div>
+            <label class="text-[11px] font-semibold text-slate-300">Status Barang</label>
+            <select id="form-status" class="w-full mt-1 rounded-xl bg-slate-900 border border-white/15 px-2.5 py-2 text-xs text-white">
+              <option value="Belum Beli">Belum Beli</option>
+              <option value="OTW Pengiriman">OTW Pengiriman</option>
+              <option value="Sudah Dibeli">Sudah Dibeli (Aktif)</option>
+              <option value="Habis (Beli Lagi)">Habis (Beli Lagi)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-[11px] font-semibold text-slate-300">Prioritas Beli</label>
+            <select id="form-kloter" class="w-full mt-1 rounded-xl bg-slate-900 border border-white/15 px-2.5 py-2 text-xs text-white">
+              <option value="Kloter 1">Kloter 1 (Minggu Ini)</option>
+              <option value="Kloter 2">Kloter 2 (Bulan Depan)</option>
+              <option value="Kloter 3">Kloter 3 (Lanjutan)</option>
+              <option value="Opsional">Opsional / Pelengkap</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[11px] font-semibold text-slate-300">Kisaran Harga</label>
+            <input type="text" id="form-price-text" placeholder="Rp25rb - Rp35rb" class="w-full mt-1 rounded-xl bg-slate-900 border border-white/15 px-3 py-2 text-xs text-white" />
+          </div>
+        </div>
+
+        <div>
+          <label class="text-[11px] font-semibold text-slate-300">Jadwal Pemakaian di Step</label>
+          <select id="form-schedule" class="w-full mt-1 rounded-xl bg-slate-900 border border-white/15 px-2.5 py-2 text-xs text-white"></select>
+        </div>
+
+        <div>
+          <label class="text-[11px] font-semibold text-slate-300">Ringkasan 1 Baris (Tampil di Luar Kartu) *</label>
+          <input type="text" id="form-short" required placeholder="Contoh: Dipakai pagi hari setelah moisturizer" class="w-full mt-1 rounded-xl bg-slate-900 border border-white/15 px-3 py-2 text-xs text-white" />
+        </div>
+
+        <div>
+          <label class="text-[11px] font-semibold text-slate-300">Kegunaan &amp; Keunggulan (Detail)</label>
+          <textarea id="form-benefit" rows="2" placeholder="Fungsi utama dan keunggulan produk..." class="w-full mt-1 rounded-xl bg-slate-900 border border-white/15 px-3 py-2 text-xs text-white"></textarea>
+        </div>
+
+        <div>
+          <label class="text-[11px] font-semibold text-slate-300">Aturan Pakai Lengkap</label>
+          <textarea id="form-howto" rows="2" placeholder="Langkah dan urutan pemakaian..." class="w-full mt-1 rounded-xl bg-slate-900 border border-white/15 px-3 py-2 text-xs text-white"></textarea>
+        </div>
+
+        <button type="submit" class="w-full spidey-btn py-2.5 rounded-xl text-xs font-extrabold text-white shadow-lg">
+          Simpan Produk
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: RESTORE JSON -->
+  <div id="modal-restore" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#0f172a] border border-white/15 rounded-3xl w-full max-w-sm p-4 space-y-3">
+      <h3 class="text-sm font-extrabold text-white">Restore Backup JSON</h3>
+      <textarea id="restore-textarea" rows="4" placeholder="Tempel kode JSON di sini..." class="w-full rounded-xl bg-slate-900 border border-white/15 p-2.5 text-xs font-mono text-white"></textarea>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="closeModal('modal-restore')" class="py-2 rounded-xl bg-slate-800 text-xs font-bold text-slate-300">Batal</button>
+        <button onclick="applyRestoreJSON()" class="spidey-btn py-2 rounded-xl text-xs font-bold text-white">Pulihkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DEFAULT AVATAR & NEUTRAL PHOTO PLACEHOLDER (NO EMOJIS)
+    // =========================================================================
+    function createDefaultKarinaAvatar() {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#dc2626"/>
+              <stop offset="50%" stop-color="#0f172a"/>
+              <stop offset="100%" stop-color="#1d4ed8"/>
+            </linearGradient>
+            <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#140910"/>
+              <stop offset="100%" stop-color="#360c1d"/>
+            </linearGradient>
+          </defs>
+          <rect width="256" height="256" rx="128" fill="url(#bg)"/>
+          <circle cx="128" cy="128" r="112" fill="#15101c"/>
+          <path d="M58 115 C52 58, 92 32, 128 32 C164 32, 204 58, 198 115 C202 156, 192 200, 178 225 L78 225 C64 200, 54 156, 58 115 Z" fill="url(#hair)"/>
+          <rect x="114" y="150" width="28" height="32" rx="10" fill="#f5d0c5"/>
+          <path d="M74 225 C82 186, 102 178, 128 178 C154 178, 174 186, 182 225 Z" fill="#090b10"/>
+          <path d="M92 98 C92 72, 164 72, 164 98 C164 134, 148 158, 128 158 C108 158, 92 134, 92 98 Z" fill="#fde2d9"/>
+          <path d="M90 102 C95 68, 124 62, 128 76 C132 62, 161 68, 166 102 C158 82, 140 78, 128 84 C116 78, 98 82, 90 102 Z" fill="url(#hair)"/>
+          <rect x="142" y="64" width="12" height="5" rx="2" transform="rotate(18 142 64)" fill="#e2e8f0"/>
+          <rect x="155" y="69" width="12" height="5" rx="2" transform="rotate(24 155 69)" fill="#e2e8f0"/>
+          <ellipse cx="111" cy="112" rx="6.5" ry="4.5" fill="#1e1b18"/>
+          <ellipse cx="145" cy="112" rx="6.5" ry="4.5" fill="#1e1b18"/>
+          <circle cx="109" cy="110.5" r="1.8" fill="#ffffff"/>
+          <circle cx="143" cy="110.5" r="1.8" fill="#ffffff"/>
+          <ellipse cx="105" cy="124" rx="8" ry="4" fill="#fb7185" fill-opacity="0.35"/>
+          <ellipse cx="151" cy="124" rx="8" ry="4" fill="#fb7185" fill-opacity="0.35"/>
+          <path d="M119 138 Q128 144 137 138 Q128 147 119 138 Z" fill="#f43f5e"/>
+        </svg>
+      `.trim();
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    function createEmptyPhotoSlotSVG(label = '+ FOTO') {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+          <rect width="120" height="120" rx="22" fill="#0f172a"/>
+          <rect x="6" y="6" width="108" height="108" rx="18" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="6 4"/>
+          <circle cx="60" cy="48" r="14" fill="#1e293b"/>
+          <path d="M53 48 H67 M60 41 V55" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="60" y="82" font-family="Inter, sans-serif" font-weight="800" font-size="11" fill="#94a3b8" text-anchor="middle">${label}</text>
+          <text x="60" y="96" font-family="Inter, sans-serif" font-weight="600" font-size="8.5" fill="#64748b" text-anchor="middle">Upload</text>
+        </svg>
+      `.trim();
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    // =========================================================================
+    // 2. COMPLETE DATABASE (ALL 49 SCREENSHOTS + 4-STAGE STATUS)
+    // =========================================================================
+    const STORAGE_KEY = 'otw_karina_2027_v4';
+
+    const DEFAULT_CATEGORIES = ['Skincare', 'Lipcare & Makeup', 'Haircare & Cat', 'Bodycare & Deo', 'Workout & Nutrisi'];
+
+    const KLOTER_INFO = {
+      'ALL': {
+        title: 'Urutan Belanja Bertahap (Tabungan Aman)',
+        desc: 'Mulai dari Kloter 1 (sembuhkan kulit kering dan ketombe), lanjut Kloter 2 (pencerah dan sunblock tangan motor), lalu Kloter 3 (cat rambut wine dan pelengkap).'
+      },
+      'Kloter 1': {
+        title: 'Kloter 1: Minggu Ini (Kisaran Rp130rb - Rp155rb)',
+        desc: 'Fokus utama sembuhkan kulit kering, skin barrier, dan ketombe: Micellar Water + Moisturizer + Selsun Blue 5 + Wardah Hairfall + Marina Body Serum + Citra Lotion.'
+      },
+      'Kloter 2': {
+        title: 'Kloter 2: Bulan Depan (Kisaran Rp115rb - Rp135rb)',
+        desc: 'Fokus pencerah, sunblock punggung tangan saat motoran, dan lipcare: Toner Hada Labo/Emina + Nivea Sun SPF 50 (70ml) + Shinzu\'i Scrub + Originote Lip SPF 50 + Hanasui Lip Sleeping.'
+      },
+      'Kloter 3': {
+        title: 'Kloter 3: Lanjutan (Setelah Ketombe Sembuh)',
+        desc: 'Setelah kulit kepala sehat, baru lanjut cat rambut warna Wine/Burgundy (3 kotak) + Makarizo Hair Mask & Tonic + Ellips Vitamin + Lippies Nude-Pink.'
+      },
+      'Opsional': {
+        title: 'Opsional & Pelengkap Perawatan',
+        desc: 'Serum pencerah (mulai hari ke-12+), alat cukur wanita, gel penenang cukur, deodoran pencerah, dan susu tinggi kalsium (HiLo Teen / Ultra Milk Low Fat).'
+      },
+      'OTW Pengiriman': {
+        title: 'Sedang OTW Pengiriman',
+        desc: 'Daftar produk yang sudah dipesan dan sedang dalam perjalanan. Ubah ke Sudah Dibeli saat paket tiba.'
+      },
+      'Habis (Beli Lagi)': {
+        title: 'Habis (Perlu Beli Lagi)',
+        desc: 'Daftar produk milikmu yang sudah habis dan masuk antrean belanja ulang.'
+      },
+      'Sudah Dibeli': {
+        title: 'Sudah Dibeli / Aktif Digunakan',
+        desc: 'Semua produk yang sudah ada di kamarmu dan aktif masuk ke jadwal Step harian.'
+      }
+    };
+
+    const INITIAL_DATA = {
+      appTitle: 'otw karina 2027',
+      appSubtitle: '1-Year Glow Up & Routine Tracker',
+      lastDate: new Date().toDateString(),
+      snoozeUntil: 0,
+      customAppIcon: '',
+      customCategories: [],
+      schedules: [
+        { id: 'morning', name: '07:30 Berangkat Sekolah', time: '07:30', active: true, daily: true },
+        { id: 'afternoon', name: '15:30 Pulang Sekolah', time: '15:30', active: true, daily: true },
+        { id: 'workout', name: '17:30 Workout & Nutrisi', time: '17:30', active: true, daily: true },
+        { id: 'night', name: '21:00 Sebelum Tidur', time: '21:00', active: true, daily: true },
+        { id: 'weekly', name: 'Hari Libur & Mingguan', time: '09:00', active: false, daily: false }
+      ],
+      items: [
+        // ================= SUDAH DIMILIKI =================
+        {
+          id: 'p-omg-fw',
+          name: 'Facial Wash OMG Hijau',
+          category: 'Skincare',
+          status: 'Sudah Dibeli',
+          kloter: 'Kloter 1',
+          priceNum: 20000,
+          priceText: 'Rp18rb - Rp22rb',
+          shortDesc: 'Cuci muka sebiji jagung 20-30 detik (pagi & pulang sekolah)',
+          benefit: 'Membersihkan minyak dan debu tanpa membuat area kulit kering terasa ketarik.',
+          howto: 'Pagi sebelum sekolah: busakan sebiji jagung maksimal 20-30 detik. Hari libur/pagi tidak berminyak: cukup bilas air biasa. Malam: jangan cuci muka sabun lagi kalau sudah cuci muka sepulang sekolah.',
+          schedules: ['morning', 'afternoon'],
+          customPhoto: ''
+        },
+        {
+          id: 'p-wardah-ss',
+          name: 'Sunscreen Wardah Hijau Muda',
+          category: 'Skincare',
+          status: 'Sudah Dibeli',
+          kloter: 'Kloter 1',
+          priceNum: 30000,
+          priceText: 'Rp28rb - Rp35rb',
+          shortDesc: 'Oles 2 jari merata pagi hari, tunggu 3-5 menit sebelum makeup',
+          benefit: 'Melindungi kulit dari sinar UV agar tidak kusam dan tidak gosong saat berangkat sekolah.',
+          howto: 'Oleskan sebanyak 2 jari secara merata setelah moisturizer. Tunggu 3-5 menit hingga terasa kenyal-lembap (tidak basah) sebelum memakai bedak/cushion.',
+          schedules: ['morning'],
+          customPhoto: ''
+        },
+        {
+          id: 'p-omg-twc',
+          name: 'OMG Two Way Cake & Blush',
+          category: 'Lipcare & Makeup',
+          status: 'Sudah Dibeli',
+          kloter: 'Opsional',
+          priceNum: 25000,
+          priceText: 'Rp22rb - Rp28rb',
+          shortDesc: 'Trik anti-cakey: skin prep lembap + tap-tap tipis pakai brush/spons',
+          benefit: 'Meratakan tampilan wajah dan memberi rona segar untuk sekolah tanpa terlihat pecah (patchy).',
+          howto: 'Kunci hidrasi dengan Toner 2 lapis + Moisturizer + Sunscreen dulu. Hindari menggeser spons secara kasar di kulit kering; gunakan powder brush besar atau tap-tap lembut di area dahi, hidung, dan dagu.',
+          schedules: ['morning'],
+          customPhoto: ''
+        },
+        {
+          id: 'p-vaseline',
+          name: 'Vaseline Repairing Jelly',
+          category: 'Lipcare & Makeup',
+          status: 'Sudah Dibeli',
+          kloter: 'Opsional',
+          priceNum: 22000,
+          priceText: 'Rp20rb - Rp25rb',
+          shortDesc: 'Kunci kelembapan bibir malam hari & penenang setelah cukur',
+          benefit: 'Mengunci kelembapan bibir semalaman dan menenangkan kulit ketiak/lipatan luar setelah mencukur (hemat tanpa beli gel tambahan).',
+          howto: 'Oles agak tebal di bibir sebelum tidur setelah dibersihkan micellar water. Bisa juga dioles tipis di ketiak atau lipatan luar selangkangan setelah cukur.',
+          schedules: ['night'],
+          customPhoto: ''
+        },
+        {
+          id: 'p-mbk',
+          name: 'MBK Roll-On Ungu',
+          category: 'Bodycare & Deo',
+          status: 'Sudah Dibeli',
+          kloter: 'Opsional',
+          priceNum: 15000,
+          priceText: 'Rp12rb - Rp16rb',
+          shortDesc: 'Oles tipis pagi & malam saat ketiak 100% kering',
+          benefit: 'Mencegah bau badan seharian di sekolah dan menjaga ketiak tetap kering.',
+          howto: 'Pastikan ketiak kering 100% setelah mandi -> oles tipis -> tunggu kering baru pakai baju. PENTING: Istirahatkan 6-12 jam setelah mencukur ketiak agar tidak iritasi.',
+          schedules: ['morning'],
+          customPhoto: ''
+        },
+
+        // ================= KLOTER 1: MINGGU INI =================
+        {
+          id: 'w-micellar',
+          name: 'Garnier Micellar Pink / Emina Low pH Micellar',
+          category: 'Skincare',
+          status: 'Belum Beli',
+          kloter: 'Kloter 1',
+          priceNum: 28000,
+          priceText: 'Rp25rb - Rp35rb',
+          shortDesc: 'Double cleansing wajib sepulang sekolah & hapus lip tint',
+          benefit: 'Mengangkat sisa sunscreen, debu jalanan, dan pigmen lip tint tanpa alkohol/parfum sehingga aman untuk kulit sensitif & kombinasi.',
+          howto: 'Tuang ke kapas secukupnya, usap lembut wajah dan bibir sepulang sekolah sebelum cuci muka dengan Facial Wash OMG. Uji coba pertama di Hari ke 1-3.',
+          schedules: ['afternoon', 'night'],
+          customPhoto: ''
+        },
+        {
+          id: 'w-moist',
+          name: 'The Originote Hyalucera / Implora 8+ Ceramide Gel',
+          category: 'Skincare',
+          status: 'Belum Beli',
+          kloter: 'Kloter 1',
+          priceNum: 35000,
+          priceText: 'Rp30rb - Rp45rb',
+          shortDesc: 'Pelembap gel ringan 1 ruas jari untuk kunci skin barrier',
+          benefit: 'Menghidrasi area wajah yang kering sekaligus menjaga skin barrier tanpa meninggalkan rasa lengket di area berminyak.',
+          howto: 'Oles merata seukuran 1 ruas jari pagi sebelum sunscreen, sore setelah cuci muka, dan malam (oles sedikit lebih tebal di area kering). Uji coba di Hari ke 4-7.',
+          schedules: ['morning', 'afternoon', 'night'],
+          customPhoto: ''
+        },
+        {
+          id: 'w-selsun',
+          name: 'Selsun Blue 5 Shampoo 50ml',
+          category: 'Haircare & Cat',
+          status: 'Belum Beli',
+          kloter: 'Kloter 1',
+          priceNum: 27000,
+          priceText: 'Rp25rb - Rp28rb',
+          shortDesc: 'Sampo anti-ketombe 2x seminggu (hentikan setelah rambut dicat)',
+          benefit: 'Membasmi jamur penyebab ketombe basah/kering dengan Selenium Sulfide 1%, dilengkapi Aloe Vera & kondisioner agar rambut tidak kaku.',
+          howto: 'Pakai cukup 2x seminggu pada Bulan 1-2 sebelum cat rambut. Hentikan sementara setelah rambut dicat warna wine agar warna tidak cepat luntur.',
+          schedules: ['weekly'],
+          customPhoto: ''
+        },
+        {
+          id: 'w-wardah-shampoo',
+          name: 'Wardah Hairfall Treatment Shampoo 160ml',
+          category: 'Haircare & Cat',
+          status: 'Belum Beli',
+          kloter: 'Kloter 1',
+          priceNum: 25000,
+          priceText: 'Rp24rb - Rp30rb',
+          shortDesc: 'Sampo harian Ginseng & Rosemary untuk rambut rontok & berhijab',
+          benefit: 'Menahan kerontokan dengan Ginseng, Rosemary, dan Keratin serta menjaga kesegaran kulit kepala tertutup hijab.',
+          howto: 'Dipakai di hari saat tidak memakai Selsun Blue 5, dan dipakai rutin dengan air dingin setelah rambut dicat. Pastikan rambut 100% kering sebelum pakai ciput/hijab.',
+          schedules: ['weekly'],
+          customPhoto: ''
+        },
+        {
+          id: 'w-marina',
+          name: 'Marina Healthy Booster Body Serum 185ml',
+          category: 'Bodycare & Deo',
+          status: 'Belum Beli',
+          kloter: 'Kloter 1',
+          priceNum: 14000,
+          priceText: 'Rp10rb - Rp16rb',
+          shortDesc: 'Body serum pencerah utama (Niacinamide + Vit C) pagi & malam',
+          benefit: 'Mengandung Niacinamide, Vitamin C (Kakadu Plum), Triple UV Protection, dan Polyglutamic Acid untuk menyuntikkan air ke kulit kering & memudarkan belang.',
+          howto: 'Oleskan segera setelah mandi saat kulit masih setengah lembap agar irit dan meresap. Malam hari oles agak banyak di area belang (punggung tangan/kaki) & tipis di ketiak.',
+          schedules: ['morning', 'afternoon', 'night'],
+          customPhoto: ''
+        },
+        {
+          id: 'w-citra',
+          name: 'Citra Pearly Glow UV Hand & Body Lotion 210ml',
+          category: 'Bodycare & Deo',
+          status: 'Belum Beli',
+          kloter: 'Kloter 1',
+          priceNum: 24000,
+          priceText: 'Rp22rb - Rp28rb',
+          shortDesc: 'Lotion ber-UV filter untuk mengunci kelembapan setelah body serum',
+          benefit: 'Ekstrak Mutiara Korea, Mulberry, dan UVA/UVB Filter yang membuat kulit kering langsung halus dan cerah alami.',
+          howto: 'Timpa di atas Marina Body Serum pada pagi hari, sepulang sekolah setelah mandi sore, dan malam sebelum tidur.',
+          schedules: ['morning', 'afternoon', 'night'],
+          customPhoto: ''
+        },
+
+        // ================= KLOTER 2: BULAN DEPAN =================
+        {
+          id: 'w-toner',
+          name: 'Hada Labo Gokujyun 30ml / Emina Bright Stuff Toner',
+          category: 'Skincare',
+          status: 'Belum Beli',
+          kloter: 'Kloter 2',
+          priceNum: 32000,
+          priceText: 'Rp25rb - Rp40rb',
+          shortDesc: 'Hydrating toner 1-2 lapis (wajah + sisa toner untuk punggung tangan)',
+          benefit: 'Menyuntik hidrasi berlapis (Hyaluronic Acid / Niacinamide) untuk kulit kering sekaligus mencerahkan kusam dan area tangan yang belang.',
+          howto: 'Tuang 2-3 tetes, tepuk 1-2 lapis ke wajah setelah cuci muka. Hemat: tepukkan 2-3 tetes sisa toner wajah ke punggung tangan belang sebelum Marina Body Serum di malam hari.',
+          schedules: ['morning', 'afternoon', 'night'],
+          customPhoto: ''
+        },
+        {
+          id: 'w-nivea-sun',
+          name: 'Nivea Sun Extra Protect Daily Glow SPF 50 70ml',
+          category: 'Bodycare & Deo',
+          status: 'Belum Beli',
+          kloter: 'Kloter 2',
+          priceNum: 30000,
+          priceText: 'Rp25rb - Rp35rb',
+          shortDesc: 'Sunblock khusus punggung tangan & jari saat motoran tanpa sarung tangan',
+          benefit: 'SPF 50 PA+++ plus 50x Vitamin C & E yang cepat meresap, tidak lengket di setang motor, dan efektif meratakan belang tangan.',
+          howto: 'Oleskan 10 menit sebelum naik motor pagi & reapply tipis sebelum keluar gerbang pulang sekolah khusus di area terbuka (punggung tangan, jari, pergelangan). Skip saat di rumah saja.',
+          schedules: ['morning', 'afternoon'],
+          customPhoto: ''
+        },
+        {
+          id: 'w-shinzui',
+          name: 'Shinzu\'i Skin Lightening Body Scrub 200g',
+          category: 'Bodycare & Deo',
+          status: 'Belum Beli',
+          kloter: 'Kloter 2',
+          priceNum: 20000,
+          priceText: 'Rp17rb - Rp25rb',
+          shortDesc: 'Lulur mingguan 2x seminggu angkat sel kulit mati di area belang & ketiak',
+          benefit: 'Mengandung Herba Matsu Oil Jepang dan ekstrak sakura yang lembut di kulit kering untuk meratakan warna kulit belang.',
+          howto: '2x seminggu (sore/hari libur): balurkan ke kulit setengah basah, diamkan 2 menit, gosok perlahan memutar di area belang, ketiak, & lipatan luar selangkangan, bilas lalu kunci Marina + Citra.',
+          schedules: ['weekly'],
+          customPhoto: ''
+        },
+        {
+          id: 'w-lip-spf',
+          name: 'The Originote Hyaluberry Lip Protect Serum SPF 50',
+          category: 'Lipcare & Makeup',
+          status: 'Belum Beli',
+          kloter: 'Kloter 2',
+          priceNum: 35000,
+          priceText: 'Rp30rb - Rp38rb',
+          shortDesc: 'Lip serum SPF 50 PA+++ pagi hari sebelum pakai lip tint',
+          benefit: 'Melindungi bibir dari sinar UV agar tidak menggelap dan menjaga kelembapan di bawah lip tint seharian.',
+          howto: 'Oles tipis saat mulai skincare pagi, diamkan 5-10 menit, tap-tap perlahan dengan tisu kering agar tidak licin, baru aplikasikan lippies.',
+          schedules: ['morning'],
+          customPhoto: ''
+        },
+        {
+          id: 'w-lip-sleep',
+          name: 'Hanasui Lip Sleeping Serum',
+          category: 'Lipcare & Makeup',
+          status: 'Belum Beli',
+          kloter: 'Kloter 2',
+          priceNum: 25000,
+          priceText: 'Rp22rb - Rp28rb',
+          shortDesc: 'Masker bibir malam hari agar bibir lembap, halus & tidak gelap',
+          benefit: 'Melembapkan intensif semalaman dan melunakkan sel kulit mati di bibir.',
+          howto: 'Bersihkan sisa lippies dengan kapas + micellar water lalu bilas air. Oleskan agak tebal sebelum tidur; paginya saat cuci muka usap bibir perlahan dengan jari basah.',
+          schedules: ['night'],
+          customPhoto: ''
+        },
+
+        // ================= KLOTER 3: LANJUTAN =================
+        {
+          id: 'w-cat-wine',
+          name: 'Cat Rambut Wine/Burgundy (3 Kotak untuk Tebal Sebahu)',
+          category: 'Haircare & Cat',
+          status: 'Belum Beli',
+          kloter: 'Kloter 3',
+          priceNum: 50000,
+          priceText: 'Rp40rb - Rp60rb (3 kotak)',
+          shortDesc: 'Pilihan: Garnier 3.16 Burgundy (bebas amonia) / Sasha / Miranda MC-10',
+          benefit: 'Garnier 3.16 bebas amonia & kaya minyak alami; Sasha Burgundy pekat tanpa bleach; Miranda MC-10 merah menyala (bisa tambah Miranda Super Blue Bleaching opsional).',
+          howto: 'Bagi rambut tebal sebahu jadi 4 section, mulai dari 2 bagian bawah belakang. Sisakan jarak 1 cm dari kulit kepala! Tuang 2 kotak dulu ke mangkuk plastik agar tidak teroksidasi.',
+          schedules: ['weekly'],
+          customPhoto: ''
+        },
+        {
+          id: 'w-makarizo-mask',
+          name: 'Makarizo Hair Energy Fibertherapy Creambath',
+          category: 'Haircare & Cat',
+          status: 'Belum Beli',
+          kloter: 'Kloter 3',
+          priceNum: 24000,
+          priceText: 'Rp10rb (sachet) - Rp35rb',
+          shortDesc: 'Masker rambut mingguan Keratin & Royal Jelly sebelum & sesudah cat',
+          benefit: 'Melembutkan batang rambut kering dan menguatkan helai rambut sebelum dan sesudah terkena cat.',
+          howto: 'Gunakan 1x seminggu setelah keramas, diamkan beberapa menit lalu bilas bersih.',
+          schedules: ['weekly'],
+          customPhoto: ''
+        },
+        {
+          id: 'w-makarizo-tonic',
+          name: 'Makarizo Advisor Anti-Hair Fall Tonic 65ml',
+          category: 'Haircare & Cat',
+          status: 'Belum Beli',
+          kloter: 'Kloter 3',
+          priceNum: 32000,
+          priceText: 'Rp30rb - Rp35rb',
+          shortDesc: 'Tonik tanpa bilas penguat akar rambut rontok & anti ketombe balik',
+          benefit: 'Memperkuat akar rambut rontok (Ginseng) sekaligus mencegah ketombe balik lagi (Octopirox).',
+          howto: 'Semprotkan langsung ke kulit kepala setelah keramas dalam keadaan setengah kering, pijat lembut tanpa dibilas.',
+          schedules: ['weekly'],
+          customPhoto: ''
+        },
+        {
+          id: 'w-ellips',
+          name: 'Ellips Hair Vitamin Moroccan Oil (Blister 6)',
+          category: 'Haircare & Cat',
+          status: 'Belum Beli',
+          kloter: 'Kloter 3',
+          priceNum: 16000,
+          priceText: 'Rp15rb - Rp18rb',
+          shortDesc: 'Vitamin rambut tanpa bilas (pakai 2 butir sekaligus untuk rambut tebal)',
+          benefit: 'Moroccan Oil, Jojoba Oil, Vit A, C, E, Pro-Vit B5 menjaga batang rambut tetap halus dan berkilau di balik hijab.',
+          howto: 'Usapkan 2 butir dari tengah hingga ujung rambut saat setengah kering (hindari kulit kepala), keringkan 100% sebelum berhijab.',
+          schedules: ['weekly'],
+          customPhoto: ''
+        },
+        {
+          id: 'w-lippies',
+          name: 'OMG Glassy Lip Tint / Emina Glossy Stain / SilkyGirl Balm',
+          category: 'Lipcare & Makeup',
+          status: 'Belum Beli',
+          kloter: 'Kloter 3',
+          priceNum: 25000,
+          priceText: 'Rp20rb - Rp30rb',
+          shortDesc: 'Pewarna bibir harian (shade 04 Rose / 01 Berry) + SilkyGirl untuk hari libur',
+          benefit: 'Memberi warna segar natural untuk sekolah tanpa membuat bibir kering atau terasa panas.',
+          howto: 'Sekolah: aplikasikan tipis merata setelah Lip Protect Serum di-tap tisu. Hari libur/di rumah: cukup pakai SilkyGirl Moisture Boost Lipcolor Balm.',
+          schedules: ['morning'],
+          customPhoto: ''
+        },
+
+        // ================= OPSIONAL / PELENGKAP =================
+        {
+          id: 'w-serum',
+          name: 'Wardah Lightening Serum Ampoule 8ml / Glad2Glow 10%',
+          category: 'Skincare',
+          status: 'Belum Beli',
+          kloter: 'Opsional',
+          priceNum: 24000,
+          priceText: 'Rp20rb - Rp28rb',
+          shortDesc: 'Serum pencerah 2-3 tetes tipis (mulai hari ke-12+ di malam hari)',
+          benefit: 'Mencerahkan kulit kusam, memudarkan bekas jerawat ringan, dan membantu mengontrol sebum.',
+          howto: 'Teteskan 2-3 tetes tipis saja. Mulai di malam hari dulu selama seminggu pertama (Hari ke 12-14+); jika aman baru boleh pagi & malam.',
+          schedules: ['night'],
+          customPhoto: ''
+        },
+        {
+          id: 'w-razor',
+          name: 'Gillette Venus Sensitive Razor (Isi 3)',
+          category: 'Bodycare & Deo',
+          status: 'Belum Beli',
+          kloter: 'Opsional',
+          priceNum: 28000,
+          priceText: 'Rp25rb - Rp35rb',
+          shortDesc: 'Pisau cukur khusus wanita 3 mata pisau + strip pelicin',
+          benefit: 'Meminimalkan luka gesekan penyebab kulit menghitam dibanding silet biasa.',
+          howto: 'Lakukan di malam hari: basuh air hangat 3-5 menit -> oles pelumas tebal (busa sabun/kondisioner) -> cukur searah tumbuhnya rambut -> bilas air dingin.',
+          schedules: ['weekly'],
+          customPhoto: ''
+        },
+        {
+          id: 'w-aloe',
+          name: 'Herborist Aloe Vera Gel 98% 100g',
+          category: 'Bodycare & Deo',
+          status: 'Belum Beli',
+          kloter: 'Opsional',
+          priceNum: 22000,
+          priceText: 'Rp20rb - Rp28rb',
+          shortDesc: 'Gel penenang setelah cukur & pelembap lipatan luar selangkangan',
+          benefit: 'Bebas alkohol & diperkaya Vitamin E untuk mencegah iritasi/gelap setelah mencukur (bisa diganti Vaseline Jelly yang sudah punya).',
+          howto: 'Oleskan setelah mencukur ketiak/bikini line, serta oles tipis di lipatan selangkangan luar malam hari.',
+          schedules: ['night'],
+          customPhoto: ''
+        },
+        {
+          id: 'w-nivea-deo',
+          name: 'Nivea Extra Bright Radiant & Smooth Deodorant 50ml',
+          category: 'Bodycare & Deo',
+          status: 'Belum Beli',
+          kloter: 'Opsional',
+          priceNum: 22000,
+          priceText: 'Rp20rb - Rp25rb',
+          shortDesc: 'Deodoran roll-on pencerah ketiak (alternatif MBK Roll-On)',
+          benefit: 'Membantu mencerahkan dan menghaluskan kulit ketiak sekaligus menahan keringat.',
+          howto: 'Oles tipis saat ketiak kering setelah mandi pagi. Jangan dipakai 6-12 jam setelah mencukur.',
+          schedules: ['morning'],
+          customPhoto: ''
+        },
+        {
+          id: 'w-hilo',
+          name: 'Susu HiLo Teen Sachet / Ultra Milk Low Fat High Calcium',
+          category: 'Workout & Nutrisi',
+          status: 'Belum Beli',
+          kloter: 'Opsional',
+          priceNum: 5000,
+          priceText: 'Rp3rb - Rp7.5rb',
+          shortDesc: 'Susu tinggi kalsium & protein, rendah lemak (0g gula pada HiLo Original)',
+          benefit: 'Mendukung pertumbuhan tinggi badan dan pemulihan otot tanpa menambah lemak di perut.',
+          howto: 'Minum 1 gelas/kotak sehari setelah selesai workout/lari atau 30-60 menit sebelum tidur malam.',
+          schedules: ['workout'],
+          customPhoto: ''
+        }
+      ],
+      habitSteps: [
+        {
+          id: 'h-posture',
+          name: 'Stretching Postur Tinggi Badan (5 Menit)',
+          shortDesc: 'Cobra Stretch 30dtk x3, Cat-Cow 10x, Wall Stretch 1-2 menit',
+          benefit: 'Memperbaiki postur membungkuk akibat duduk lama di kelas/main HP agar terlihat lebih tinggi 1-2 cm.',
+          howto: '1) Cobra Stretch (tengkurap dorong dada ke atas 30 dtk x 3). 2) Cat-Cow Stretch (10 kali). 3) Wall Stretch (tempelkan tumit, bokong, punggung, kepala ke tembok 1-2 mnt).',
+          schedules: ['workout'],
+          customPhoto: ''
+        },
+        {
+          id: 'h-workout',
+          name: 'Workout Kamar: Bicep, Core & Hourglass',
+          shortDesc: 'Botol Curl 3x15, Superman Hold 3x12, Dead Bug + Plank, Sumo Squat',
+          benefit: 'Mengencangkan lengan, menegakkan punggung atas, mengecilkan perut, dan membentuk pinggul/paha.',
+          howto: '1) Bicep: Water Bottle Curl (3x12-15).\n2) Punggung: Superman Hold (3x12, tahan 2 dtk).\n3) Core: Dead Bug (3x10/sisi) + Plank (3x25-30 dtk).\n4) Paha/Pinggul: Sumo Squat (3x15) + Side-Lying Leg Raise (3x15/sisi).',
+          schedules: ['workout'],
+          customPhoto: ''
+        },
+        {
+          id: 'h-protein',
+          name: 'Asupan Protein Harian (1-2 Butir Telur) & Jemur Pagi',
+          shortDesc: '1-2 telur utuh / tempe / ayam + berjemur 10-15 mnt sebelum jam 9',
+          benefit: 'Protein pembangun jaringan otot & tinggi badan, serta Vitamin D alami untuk menyerap kalsium.',
+          howto: 'Makan 1-2 butir telur per hari (rebus/ceplok sedikit minyak/dadar, boleh diganti ayam/ikan/tempe/tahu). Jemur punggung tangan/lengan 10-15 menit sebelum jam 9 pagi.',
+          schedules: ['morning'],
+          customPhoto: ''
+        },
+        {
+          id: 'h-hygiene',
+          name: 'Sikat Gigi + Sikat Lidah & Anti Bau Badan',
+          shortDesc: 'Sikat lidah pagi & malam, minum air putih cukup, kaos dalam katun',
+          benefit: 'Menjaga napas tetap segar dan mencegah bau badan saat aktivitas sekolah.',
+          howto: 'Sikat gigi + sikat lidah tiap pagi dan malam, kurangi bawang putih mentah/gorengan berlebih saat hari sekolah, dan pakai celana dalam & kaos dalam katun menyerap keringat.',
+          schedules: ['night'],
+          customPhoto: ''
+        }
+      ],
+      completedToday: {}
+    };
+
+    const RULES_GUIDES = [
+      {
+        title: '1. Uji Coba Bertahap Produk Baru (Hari ke 1-14+)',
+        summary: 'Jangan pakai semua skincare baru bersamaan agar skin barrier aman',
+        detail: 'Patch Test: Oles sedikit di belakang telinga/bawah rahang selama 24 jam.\n- Hari 1-3: Micellar Water (malam sebelum cuci muka).\n- Hari 4-7: Moisturizer (pagi & malam).\n- Hari 8-11: Hydrating Toner (1-2 lapis sebelum moisturizer).\n- Hari 12-14+: Serum Pencerah (2 tetes malam saja di minggu pertama).\n- Tanda Tidak Cocok: Jerawat merah meradang, panas, atau gatal dalam 2-3 hari -> hentikan produk terakhir.'
+      },
+      {
+        title: '2. Kondisi Malam Sebelum Tidur (Sudah vs Belum Cuci Muka Sore)',
+        summary: 'Aturan agar wajah tidak over-cleansing & makin kering',
+        detail: '- Jika SUDAH cuci muka dengan sabun saat pulang sekolah & tidak keluar rumah lagi: JANGAN cuci muka pakai sabun lagi. Cukup bilas air biasa / usap micellar water tipis -> Toner 2 lapis -> Serum -> Moisturizer lebih tebal.\n- Jika BELUM cuci muka sejak pulang: Lakukan double cleansing lengkap (Micellar Water -> Facial Wash OMG -> Toner -> Serum -> Moisturizer).'
+      },
+      {
+        title: '3. Trik Makeup OMG Two Way Cake & Blush Anti-Cakey',
+        summary: 'Kunci skin prep lembap & teknik tap-tap lembut di kulit kering',
+        detail: '1) Kunci Hidrasi: Hydrating Toner 2 lapis -> Moisturizer -> Sunscreen Wardah. Tunggu 3-5 menit hingga kenyal-lembap (bukan basah).\n2) Aplikasi Bedak: Hindari menggeser spons secara kasar karena mengangkat sel kulit mati. Gunakan powder brush besar untuk menyapu tipis atau tap-tap lembut di dahi, hidung, dagu.'
+      },
+      {
+        title: '4. Timeline & Trik Cat Rambut Wine/Burgundy Tebal Sebahu',
+        summary: 'Sembuhkan ketombe 1-2 bulan dulu, bagi 4 section, sisakan 1 cm',
+        detail: '- Bulan 1-2 (Sekarang): Rutin Selsun Blue 5 (2x/minggu) + Wardah Hairfall + Makarizo Tonic & Mask + Ellips. Pastikan rambut 100% kering sebelum hijab.\n- Hari H Ngecat: Bagi rambut tebal jadi 4 section (jepit per bagian), mulai oles dari 2 bagian bawah/belakang. Sisakan jarak 1 cm dari kulit kepala! Tuang 2 kotak dulu ke mangkuk plastik.\n- Setelah Dicat: Hentikan Selsun Blue sementara, keramas pakai Wardah Hairfall dengan air dingin + rutin Makarizo Mask & Ellips.'
+      },
+      {
+        title: '5. Panduan Cukur Aman & Perawatan Ketiak / Area Intim',
+        summary: 'Cukur malam hari searah bulu + istirahat deodoran 6-12 jam',
+        detail: '- Khusus Area Miss V: Lebih aman dipangkas/dirapikan dengan gunting kecil bersih daripada dicukur habis sampai licin (mencegah ingrown hair & iritasi). Pisau cukur hanya untuk tepi bikini line.\n- Step Cukur Malam Hari: 1) Basuh air hangat 3-5 menit -> 2) Oles pelumas tebal (busa sabun/kondisioner) -> 3) Cukur searah tumbuhnya rambut tanpa ditekan -> 4) Bilas air dingin & oles Herborist Aloe Vera / Vaseline Jelly -> 5) Stop MBK/deodoran selama 6-12 jam.\n- Perawatan Lipatan: Jangan oles krim pemutih/body serum ke area dalam Miss V; cukup Aloe Vera / Vaseline di lipatan selangkangan luar.'
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE, UNDO HISTORY & STORAGE ENGINE
+    // =========================================================================
+    let state = loadAppState();
+    let activeStepTime = 'morning';
+    let activeWishlistCat = 'Semua';
+    let activeKloterFilter = 'ALL';
+    let expandedIds = {};
+    let pendingUploadTarget = null;
+    let lastUndoSnapshot = null;
+
+    function loadAppState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return JSON.parse(JSON.stringify(INITIAL_DATA));
+        const parsed = JSON.parse(saved);
+        if (!parsed.appTitle) parsed.appTitle = 'otw karina 2027';
+        if (!parsed.appSubtitle) parsed.appSubtitle = '1-Year Glow Up & Routine Tracker';
+        if (!Array.isArray(parsed.customCategories)) parsed.customCategories = [];
+
+        const today = new Date().toDateString();
+        if (parsed.lastDate !== today) {
+          parsed.lastDate = today;
+          parsed.completedToday = {};
+          parsed.snoozeUntil = 0;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+        }
+        return parsed;
+      } catch (e) {
+        return JSON.parse(JSON.stringify(INITIAL_DATA));
+      }
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateTopStats();
+      } catch (e) {
+        showToast('Memori browser penuh. Gunakan foto lebih kecil atau hapus foto lama.', 'error');
+      }
+    }
+
+    function getAllCategories() {
+      return ['Semua', ...DEFAULT_CATEGORIES, ...(state.customCategories || [])];
+    }
+
+    // =========================================================================
+    // 4. PROFILE, TITLE, MANIFEST & IMAGE COMPRESSION
+    // =========================================================================
+    function syncProfileAndManifest() {
+      const title = state.appTitle || 'otw karina 2027';
+      const subtitle = state.appSubtitle || '1-Year Glow Up & Routine Tracker';
+      const iconUrl = state.customAppIcon || createDefaultKarinaAvatar();
+
+      document.title = title;
+      document.getElementById('meta-app-title').setAttribute('content', title);
+      document.getElementById('header-app-title').textContent = title;
+      document.getElementById('header-app-subtitle').textContent = subtitle;
+      document.getElementById('settings-title-preview').textContent = title;
+      document.getElementById('settings-subtitle-preview').textContent = subtitle;
+
+      document.getElementById('header-app-avatar').src = iconUrl;
+      document.getElementById('settings-icon-preview').src = iconUrl;
+      document.getElementById('modal-profile-preview').src = iconUrl;
+      document.getElementById('dynamic-apple-icon').href = iconUrl;
+      document.getElementById('dynamic-favicon').href = iconUrl;
+
+      const manifestObj = {
+        name: title,
+        short_name: title,
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#090b10',
+        theme_color: '#090b10',
+        icons: [
+          { src: iconUrl, sizes: '192x192', type: 'image/png' },
+          { src: iconUrl, sizes: '512x512', type: 'image/png' }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
+      document.getElementById('dynamic-manifest').href = URL.createObjectURL(blob);
+    }
+
+    function openProfileModal() {
+      document.getElementById('input-app-title').value = state.appTitle || 'otw karina 2027';
+      document.getElementById('input-app-subtitle').value = state.appSubtitle || '1-Year Glow Up & Routine Tracker';
+      document.getElementById('modal-profile-preview').src = state.customAppIcon || createDefaultKarinaAvatar();
+      document.getElementById('modal-profile').classList.remove('hidden');
+    }
+
+    function saveProfileForm(e) {
+      e.preventDefault();
+      const newTitle = document.getElementById('input-app-title').value.trim();
+      const newSub = document.getElementById('input-app-subtitle').value.trim();
+      if (newTitle) state.appTitle = newTitle;
+      state.appSubtitle = newSub || '1-Year Glow Up & Routine Tracker';
+      saveAppState();
+      syncProfileAndManifest();
+      closeModal('modal-profile');
+      showToast('Profil & nama aplikasi berhasil diperbarui.', 'success');
+    }
+
+    function triggerAppIconUpload() {
+      pendingUploadTarget = { type: 'appIcon' };
+      document.getElementById('global-photo-input').click();
+    }
+
+    function triggerItemPhotoUpload(itemId) {
+      pendingUploadTarget = { type: 'item', id: itemId };
+      document.getElementById('global-photo-input').click();
+    }
+
+    function resetDefaultAppIcon() {
+      state.customAppIcon = '';
+      saveAppState();
+      syncProfileAndManifest();
+      showToast('Foto profil dikembalikan ke avatar default.', 'info');
+    }
+
+    function handlePhotoSelected(event) {
+      const file = event.target.files[0];
+      if (!file || !pendingUploadTarget) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          const size = 240;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.80);
+
+          if (pendingUploadTarget.type === 'appIcon') {
+            state.customAppIcon = compressedDataUrl;
+            saveAppState();
+            syncProfileAndManifest();
+            showToast('Foto profil berhasil diperbarui.', 'success');
+          } else if (pendingUploadTarget.type === 'item') {
+            const target = state.items.find(i => i.id === pendingUploadTarget.id)
+              || state.habitSteps.find(h => h.id === pendingUploadTarget.id);
+            if (target) {
+              target.customPhoto = compressedDataUrl;
+              saveAppState();
+              renderStepView();
+              renderWishlistView();
+              showToast('Foto produk tersimpan.', 'success');
+            }
+          }
+          event.target.value = '';
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // =========================================================================
+    // 5. CUSTOM CATEGORY MANAGEMENT
+    // =========================================================================
+    function openCategoryModal() {
+      document.getElementById('input-new-category').value = '';
+      renderCustomCategoriesManage();
+      document.getElementById('modal-category').classList.remove('hidden');
+    }
+
+    function renderCustomCategoriesManage() {
+      const box = document.getElementById('custom-categories-manage');
+      const customList = state.customCategories || [];
+      if (customList.length === 0) {
+        box.innerHTML = `<p class="text-[11px] text-slate-400">Belum ada kategori tambahan.</p>`;
+        return;
+      }
+      box.innerHTML = `
+        <p class="text-[11px] font-bold text-slate-300">Kategori Tambahanmu:</p>
+        <div class="flex flex-wrap gap-1.5">
+          ${customList.map(c => `
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-800 border border-white/10 text-[11px] text-white font-semibold">
+              ${esc(c)}
+              <button type="button" onclick="deleteCustomCategory('${esc(c)}')" class="text-red-400 font-bold ml-1">x</button>
+            </span>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function saveNewCategory(e) {
+      e.preventDefault();
+      const raw = document.getElementById('input-new-category').value.trim();
+      if (!raw) return;
+      const existingAll = getAllCategories().map(c => c.toLowerCase());
+      if (existingAll.includes(raw.toLowerCase())) {
+        showToast('Kategori tersebut sudah ada.', 'error');
+        return;
+      }
+      state.customCategories.push(raw);
+      activeWishlistCat = raw;
+      saveAppState();
+      renderWishlistView();
+      closeModal('modal-category');
+      showToast(`Kategori "${raw}" ditambahkan.`, 'success');
+    }
+
+    function deleteCustomCategory(catName) {
+      state.customCategories = (state.customCategories || []).filter(c => c !== catName);
+      state.items.forEach(it => {
+        if (it.category === catName) it.category = 'Skincare';
+      });
+      if (activeWishlistCat === catName) activeWishlistCat = 'Semua';
+      saveAppState();
+      renderCustomCategoriesManage();
+      renderWishlistView();
+      showToast(`Kategori "${catName}" dihapus.`, 'info');
+    }
+
+    // =========================================================================
+    // 6. 4-STAGE PURCHASE STATUS + UNDO ("BATALKAN")
+    // =========================================================================
+    const STATUS_LIST = ['Belum Beli', 'OTW Pengiriman', 'Sudah Dibeli', 'Habis (Beli Lagi)'];
+
+    function changeItemStatus(itemId, newStatus) {
+      const item = state.items.find(i => i.id === itemId);
+      if (!item || item.status === newStatus) return;
+
+      lastUndoSnapshot = {
+        itemId: item.id,
+        itemName: item.name,
+        prevStatus: item.status
+      };
+
+      item.status = newStatus;
+      if (newStatus === 'Sudah Dibeli' && (!item.schedules || item.schedules.length === 0)) {
+        item.schedules = ['morning'];
+      }
+
+      saveAppState();
+      renderWishlistView();
+      renderStepView();
+
+      showToastWithUndo(`Status "${item.name}" diubah ke ${newStatus}.`);
+    }
+
+    function undoLastStatusChange() {
+      if (!lastUndoSnapshot) return;
+      const item = state.items.find(i => i.id === lastUndoSnapshot.itemId);
+      if (item) {
+        item.status = lastUndoSnapshot.prevStatus;
+        saveAppState();
+        renderWishlistView();
+        renderStepView();
+        showToast(`Perubahan dibatalkan. Kembali ke ${item.status}.`, 'info');
+      }
+      lastUndoSnapshot = null;
+    }
+
+    function getStatusBadgeHTML(status) {
+      if (status === 'Sudah Dibeli') {
+        return `<span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 text-[10px] font-bold">Sudah Dibeli</span>`;
+      }
+      if (status === 'OTW Pengiriman') {
+        return `<span class="px-2 py-0.5 rounded-md bg-blue-500/20 text-blue-300 border border-blue-500/35 text-[10px] font-bold">OTW Pengiriman</span>`;
+      }
+      if (status === 'Habis (Beli Lagi)') {
+        return `<span class="px-2 py-0.5 rounded-md bg-red-500/25 text-red-300 border border-red-500/40 text-[10px] font-bold">Habis (Beli Lagi)</span>`;
+      }
+      return `<span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/35 text-[10px] font-bold">Belum Beli</span>`;
+    }
+
+    // =========================================================================
+    // 7. RENDERING VIEWS
+    // =========================================================================
+    function esc(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function formatMultiline(str) {
+      return esc(str).replace(/\n/g, '<br/>');
+    }
+
+    function toggleExpandCard(cardKey) {
+      expandedIds[cardKey] = !expandedIds[cardKey];
+      renderStepView();
+      renderWishlistView();
+    }
+
+    function updateTopStats() {
+      document.getElementById('header-date').textContent = new Date().toLocaleDateString('id-ID', {
+        weekday: 'long', day: 'numeric', month: 'short', year: 'numeric'
+      });
+
+      const dailySchedIds = state.schedules.filter(s => s.daily).map(s => s.id);
+      let totalSteps = 0;
+      let doneSteps = 0;
+
+      dailySchedIds.forEach(sid => {
+        const list = getStepsForSchedule(sid);
+        totalSteps += list.length;
+        list.forEach(it => {
+          if (state.completedToday[`${sid}_${it.id}`]) doneSteps++;
+        });
+      });
+
+      const stepPct = totalSteps > 0 ? Math.round((doneSteps / totalSteps) * 100) : 0;
+      document.getElementById('stat-step-text').textContent = `${doneSteps}/${totalSteps}`;
+      document.getElementById('stat-step-bar').style.width = `${stepPct}%`;
+
+      const ownedCount = state.items.filter(i => i.status === 'Sudah Dibeli').length;
+      const totalItems = state.items.length;
+      const ownedPct = totalItems > 0 ? Math.round((ownedCount / totalItems) * 100) : 0;
+      document.getElementById('stat-owned-text').textContent = `${ownedCount}/${totalItems}`;
+      document.getElementById('stat-owned-bar').style.width = `${ownedPct}%`;
+    }
+
+    function getStepsForSchedule(schedId) {
+      const prodSteps = state.items.filter(i => (i.schedules || []).includes(schedId));
+      const habitList = state.habitSteps.filter(h => (h.schedules || []).includes(schedId));
+      return [...prodSteps, ...habitList];
+    }
+
+    // --- TAB 1: STEP & PANDUAN ---
+    function renderStepView() {
+      const pillsEl = document.getElementById('step-time-pills');
+      const allPills = [
+        ...state.schedules.map(s => ({ id: s.id, label: s.name })),
+        { id: 'rules', label: 'Panduan & Aturan Penting' }
+      ];
+
+      pillsEl.innerHTML = allPills.map(p => {
+        const isActive = activeStepTime === p.id;
+        return `
+          <button onclick="selectStepTime('${p.id}')" class="px-3 py-1.5 rounded-2xl text-xs font-bold whitespace-nowrap transition ${isActive ? 'spidey-btn text-white shadow' : 'bg-slate-900/90 text-slate-300 border border-white/10'}">
+            ${esc(p.label)}
+          </button>
+        `;
+      }).join('');
+
+      const listEl = document.getElementById('step-cards-list');
+
+      if (activeStepTime === 'rules') {
+        listEl.innerHTML = RULES_GUIDES.map((r, idx) => {
+          const rKey = `rule_${idx}`;
+          const isOpen = !!expandedIds[rKey];
+          return `
+            <div class="glass-card rounded-2xl overflow-hidden border-l-4 ${idx % 2 === 0 ? 'border-red-500' : 'border-blue-500'}">
+              <div onclick="toggleExpandCard('${rKey}')" class="p-3.5 flex items-center justify-between gap-2.5 cursor-pointer">
+                <div class="min-w-0">
+                  <h3 class="text-xs font-extrabold text-white">${esc(r.title)}</h3>
+                  <p class="text-[11px] text-slate-400 truncate mt-0.5">${esc(r.summary)}</p>
+                </div>
+                <span class="px-2 py-1 rounded-lg bg-white/10 text-[10px] font-bold text-slate-200 shrink-0">${isOpen ? 'Tutup' : 'Baca'}</span>
+              </div>
+              ${isOpen ? `
+                <div class="px-3.5 pb-3.5 pt-2.5 border-t border-white/10 bg-black/30 text-xs text-slate-200 leading-relaxed">
+                  ${formatMultiline(r.detail)}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+        return;
+      }
+
+      const items = getStepsForSchedule(activeStepTime);
+      if (items.length === 0) {
+        listEl.innerHTML = `<div class="glass-card rounded-3xl p-6 text-center text-xs text-slate-400">Belum ada step di jadwal ini.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map(item => {
+        const checkKey = `${activeStepTime}_${item.id}`;
+        const expandKey = `step_exp_${activeStepTime}_${item.id}`;
+        const isChecked = !!state.completedToday[checkKey];
+        const isExpanded = !!expandedIds[expandKey];
+        const isProduct = !!item.category;
+        const photoSrc = item.customPhoto || createEmptyPhotoSlotSVG('+ FOTO');
+
+        const badge = !isProduct
+          ? `<span class="px-2 py-0.5 rounded-md bg-blue-500/20 text-blue-300 text-[10px] font-bold">Kebiasaan</span>`
+          : getStatusBadgeHTML(item.status);
+
+        return `
+          <div class="glass-card rounded-2xl overflow-hidden transition ${isChecked ? 'step-done opacity-80' : ''}">
+            <div class="p-2.5 flex items-center gap-3">
+              <!-- Editable Photo Slot -->
+              <div onclick="triggerItemPhotoUpload('${item.id}')" class="relative w-14 h-14 rounded-xl overflow-hidden bg-slate-900 border border-white/15 shrink-0 cursor-pointer" title="Upload / Ganti Foto">
+                <img src="${photoSrc}" alt="${esc(item.name)}" class="w-full h-full object-cover" />
+                <span class="absolute bottom-0 inset-x-0 bg-black/75 text-[9px] font-bold text-center py-0.5 text-red-200">
+                  ${item.customPhoto ? 'Ganti' : '+ Foto'}
+                </span>
+              </div>
+
+              <!-- 1-Line Summary (Tap to Expand) -->
+              <div onclick="toggleExpandCard('${expandKey}')" class="flex-1 min-w-0 cursor-pointer">
+                <div class="flex items-center gap-1.5 mb-0.5">
+                  ${badge}
+                  <span class="text-[10px] text-blue-300 font-semibold">${isExpanded ? 'Tutup Detail' : 'Detail'}</span>
+                </div>
+                <p class="step-title text-xs font-extrabold text-white truncate transition">${esc(item.name)}</p>
+                <p class="text-[11px] text-slate-400 truncate mt-0.5">${esc(item.shortDesc)}</p>
+              </div>
+
+              <!-- Checkbox -->
+              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCheckStep('${checkKey}')" class="w-6 h-6 rounded-xl accent-red-600 cursor-pointer shrink-0" />
+            </div>
+
+            <!-- Accordion Details -->
+            ${isExpanded ? `
+              <div class="px-3.5 pb-3.5 pt-2.5 border-t border-white/10 bg-black/35 space-y-2 text-xs">
+                <div>
+                  <span class="text-[10px] font-extrabold uppercase text-red-400">Kegunaan &amp; Keunggulan:</span>
+                  <p class="text-slate-200 leading-relaxed mt-0.5">${formatMultiline(item.benefit || item.shortDesc)}</p>
+                </div>
+                <div>
+                  <span class="text-[10px] font-extrabold uppercase text-blue-400">Aturan Pakai Lengkap:</span>
+                  <p class="text-slate-200 leading-relaxed mt-0.5">${formatMultiline(item.howto || item.shortDesc)}</p>
+                </div>
+                ${isProduct ? `
+                  <div class="pt-1">
+                    <label class="text-[10px] font-extrabold uppercase text-slate-400 block mb-1">Ubah Status Produk:</label>
+                    <select onchange="changeItemStatus('${item.id}', this.value)" class="w-full rounded-xl bg-slate-900 border border-white/15 px-2.5 py-1.5 text-xs font-bold text-white">
+                      ${STATUS_LIST.map(st => `<option value="${st}" ${item.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                    </select>
+                  </div>
+                ` : ''}
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <button onclick="triggerItemPhotoUpload('${item.id}')" class="px-2.5 py-1.5 rounded-xl bg-white/10 text-[11px] font-bold text-white">${item.customPhoto ? 'Ganti Foto' : 'Upload Foto'}</button>
+                  ${isProduct ? `<button onclick="openEditItemModal('${item.id}')" class="px-2.5 py-1.5 rounded-xl bg-blue-600/25 border border-blue-500/40 text-[11px] font-bold text-blue-200">Edit Detail</button>` : ''}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectStepTime(id) {
+      activeStepTime = id;
+      renderStepView();
+    }
+
+    function toggleCheckStep(key) {
+      state.completedToday[key] = !state.completedToday[key];
+      saveAppState();
+      renderStepView();
+      checkReminders();
+    }
+
+    function resetDailyChecks() {
+      state.completedToday = {};
+      saveAppState();
+      renderStepView();
+      checkReminders();
+      showToast('Checklist hari ini telah di-reset.', 'info');
+    }
+
+    // --- TAB 2: WISHLIST & STATUS ---
+    const KLOTER_PILLS = [
+      { id: 'ALL', label: 'Semua Wishlist' },
+      { id: 'Kloter 1', label: 'Kloter 1: Minggu Ini' },
+      { id: 'Kloter 2', label: 'Kloter 2: Bulan Depan' },
+      { id: 'Kloter 3', label: 'Kloter 3: Lanjutan' },
+      { id: 'Opsional', label: 'Opsional' },
+      { id: 'OTW Pengiriman', label: 'OTW Pengiriman' },
+      { id: 'Habis (Beli Lagi)', label: 'Habis (Beli Lagi)' },
+      { id: 'Sudah Dibeli', label: 'Sudah Dibeli' }
+    ];
+
+    function renderWishlistView() {
+      const cats = getAllCategories();
+      document.getElementById('wishlist-cat-pills').innerHTML = cats.map(cat => {
+        const active = activeWishlistCat === cat;
+        return `
+          <button onclick="setWishlistCat('${esc(cat)}')" class="px-3 py-1.5 rounded-2xl text-xs font-bold whitespace-nowrap transition ${active ? 'spidey-btn text-white shadow' : 'bg-slate-900/90 text-slate-300 border border-white/10'}">
+            ${esc(cat)}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('kloter-pills').innerHTML = KLOTER_PILLS.map(kp => {
+        const active = activeKloterFilter === kp.id;
+        return `
+          <button onclick="setKloterFilter('${kp.id}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap transition ${active ? 'bg-red-600 text-white shadow' : 'bg-slate-900/90 text-slate-300 border border-white/10'}">
+            ${esc(kp.label)}
+          </button>
+        `;
+      }).join('');
+
+      const info = KLOTER_INFO[activeKloterFilter] || KLOTER_INFO['ALL'];
+      document.getElementById('kloter-summary-banner').innerHTML = `
+        <p class="font-extrabold text-white text-xs">${esc(info.title)}</p>
+        <p class="text-[11px] text-slate-300 mt-1 leading-relaxed">${esc(info.desc)}</p>
+      `;
+
+      const remainingSum = state.items
+        .filter(i => i.status === 'Belum Beli' || i.status === 'Habis (Beli Lagi)')
+        .reduce((acc, i) => acc + (Number(i.priceNum) || 0), 0);
+      document.getElementById('wishlist-total-budget').textContent = `Estimasi Belum Beli / Habis: Rp${remainingSum.toLocaleString('id-ID')}`;
+
+      const filtered = state.items.filter(it => {
+        const matchCat = activeWishlistCat === 'Semua' || it.category === activeWishlistCat;
+        if (!matchCat) return false;
+
+        if (activeKloterFilter === 'ALL') {
+          return it.status !== 'Sudah Dibeli';
+        }
+        if (['OTW Pengiriman', 'Habis (Beli Lagi)', 'Sudah Dibeli'].includes(activeKloterFilter)) {
+          return it.status === activeKloterFilter;
+        }
+        return it.status !== 'Sudah Dibeli' && it.kloter === activeKloterFilter;
+      });
+
+      const orderMap = { 'Kloter 1': 1, 'Kloter 2': 2, 'Kloter 3': 3, 'Opsional': 4 };
+      filtered.sort((a, b) => {
+        if (a.status === 'Habis (Beli Lagi)' && b.status !== 'Habis (Beli Lagi)') return -1;
+        if (b.status === 'Habis (Beli Lagi)' && a.status !== 'Habis (Beli Lagi)') return 1;
+        return (orderMap[a.kloter] || 9) - (orderMap[b.kloter] || 9);
+      });
+
+      const listEl = document.getElementById('wishlist-cards-list');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="glass-card rounded-3xl p-6 text-center text-xs text-slate-400">Tidak ada produk pada filter ini.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => {
+        const expKey = `wish_exp_${item.id}`;
+        const isExpanded = !!expandedIds[expKey];
+        const photoSrc = item.customPhoto || createEmptyPhotoSlotSVG('+ FOTO');
+
+        const kloterBadge = item.kloter === 'Kloter 1'
+          ? 'bg-red-600/25 text-red-300 border-red-500/40'
+          : item.kloter === 'Kloter 2'
+          ? 'bg-amber-500/20 text-amber-300 border-amber-500/35'
+          : 'bg-slate-800 text-slate-300 border-white/10';
+
+        return `
+          <div class="glass-card rounded-2xl overflow-hidden">
+            <div class="p-2.5 flex items-center gap-3">
+              <!-- Editable Product Photo -->
+              <div onclick="triggerItemPhotoUpload('${item.id}')" class="relative w-16 h-16 rounded-xl overflow-hidden bg-slate-900 border border-white/15 shrink-0 cursor-pointer" title="Upload Foto Produk">
+                <img src="${photoSrc}" alt="${esc(item.name)}" class="w-full h-full object-cover" />
+                <span class="absolute bottom-0 inset-x-0 bg-black/75 text-[9px] font-bold text-center py-0.5 text-red-200">
+                  ${item.customPhoto ? 'Ganti' : '+ Foto'}
+                </span>
+              </div>
+
+              <!-- Summary Info (Tap to Expand) -->
+              <div onclick="toggleExpandCard('${expKey}')" class="flex-1 min-w-0 cursor-pointer">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-md border text-[10px] font-extrabold ${kloterBadge}">${esc(item.kloter)}</span>
+                  <span class="text-[11px] font-bold text-emerald-400">${esc(item.priceText)}</span>
+                </div>
+                <h3 class="text-xs font-extrabold text-white truncate mt-1">${esc(item.name)}</h3>
+                <p class="text-[11px] text-slate-400 truncate mt-0.5">${esc(item.shortDesc)}</p>
+                <span class="inline-block text-[10px] font-bold text-blue-300 mt-1">${isExpanded ? 'Tutup Detail' : 'Lihat Kegunaan & Cara Pakai'}</span>
+              </div>
+
+              <!-- 4-Stage Status Selector Pill -->
+              <div class="shrink-0 flex flex-col items-end gap-1">
+                ${getStatusBadgeHTML(item.status)}
+                <select aria-label="Status Pembelian" onchange="changeItemStatus('${item.id}', this.value)" class="mt-1 rounded-xl bg-slate-900 border border-white/15 px-2 py-1.5 text-[10px] font-bold text-white focus:border-red-500 focus:outline-none">
+                  ${STATUS_LIST.map(st => `<option value="${st}" ${item.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <!-- Accordion Full Explanation -->
+            ${isExpanded ? `
+              <div class="px-3.5 pb-3.5 pt-2.5 border-t border-white/10 bg-black/35 space-y-2 text-xs">
+                <div>
+                  <span class="text-[10px] font-extrabold uppercase text-red-400">Kegunaan &amp; Keunggulan:</span>
+                  <p class="text-slate-200 leading-relaxed mt-0.5">${formatMultiline(item.benefit || item.shortDesc)}</p>
+                </div>
+                <div>
+                  <span class="text-[10px] font-extrabold uppercase text-blue-400">Aturan Pakai &amp; Tips:</span>
+                  <p class="text-slate-200 leading-relaxed mt-0.5">${formatMultiline(item.howto || item.shortDesc)}</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <button onclick="triggerItemPhotoUpload('${item.id}')" class="px-2.5 py-1.5 rounded-xl bg-white/10 text-[11px] font-bold text-white">${item.customPhoto ? 'Ganti Foto' : 'Upload Foto'}</button>
+                  <button onclick="openEditItemModal('${item.id}')" class="px-2.5 py-1.5 rounded-xl bg-blue-600/25 border border-blue-500/40 text-[11px] font-bold text-blue-200">Edit Detail</button>
+                  <button onclick="deleteCustomItem('${item.id}')" class="px-2.5 py-1.5 rounded-xl bg-red-600/20 border border-red-500/30 text-[11px] font-bold text-red-300">Hapus</button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setWishlistCat(cat) {
+      activeWishlistCat = cat;
+      renderWishlistView();
+    }
+
+    function setKloterFilter(k) {
+      activeKloterFilter = k;
+      renderWishlistView();
+    }
+
+    function deleteCustomItem(id) {
+      const target = state.items.find(i => i.id === id);
+      state.items = state.items.filter(i => i.id !== id);
+      saveAppState();
+      renderWishlistView();
+      renderStepView();
+      if (target) showToast(`"${target.name}" dihapus.`, 'info');
+    }
+
+    // --- TAB 3: JADWAL & PROFIL ---
+    function renderSettingsView() {
+      const schedEl = document.getElementById('schedule-settings-list');
+      schedEl.innerHTML = state.schedules.map(s => `
+        <div class="p-3 rounded-2xl bg-black/40 border border-white/10 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-bold text-white truncate">${esc(s.name)}</p>
+            <div class="flex items-center gap-2 shrink-0">
+              <input type="time" value="${s.time}" onchange="changeScheduleTime('${s.id}', this.value)" class="bg-slate-900 text-white text-xs font-mono font-bold px-2 py-1 rounded-xl border border-white/15" />
+              <input type="checkbox" ${s.active ? 'checked' : ''} onchange="toggleScheduleActive('${s.id}', this.checked)" class="w-4 h-4 accent-red-600 rounded" />
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button onclick="downloadScheduleICS('${s.id}')" class="px-2.5 py-1 rounded-xl bg-blue-600/20 border border-blue-500/35 text-[11px] font-bold text-blue-200">
+              Simpan Alarm ke Kalender HP (.ics)
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function changeScheduleTime(id, newTime) {
+      const sc = state.schedules.find(s => s.id === id);
+      if (sc) {
+        sc.time = newTime;
+        sc.name = sc.name.replace(/^\d{2}:\d{2}\s*/, `${newTime} `);
+        state.snoozeUntil = 0;
+        saveAppState();
+        renderStepView();
+        renderSettingsView();
+        checkReminders();
+        showToast(`Jadwal diperbarui ke ${newTime}.`, 'success');
+      }
+    }
+
+    function toggleScheduleActive(id, val) {
+      const sc = state.schedules.find(s => s.id === id);
+      if (sc) {
+        sc.active = val;
+        saveAppState();
+        checkReminders();
+      }
+    }
+
+    function downloadScheduleICS(schedId) {
+      const sc = state.schedules.find(s => s.id === schedId);
+      if (!sc) return;
+      const [hh, mm] = sc.time.split(':');
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mo = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const dtStart = `${yyyy}${mo}${dd}T${hh}${mm}00`;
+      const steps = getStepsForSchedule(schedId).map(i => i.name).join(', ');
+      const appName = state.appTitle || 'otw karina 2027';
+
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//otw karina 2027//Routine Reminder//ID',
+        'BEGIN:VEVENT',
+        `UID:${schedId}-${Date.now()}@karina2027`,
+        `DTSTAMP:${dtStart}`,
+        `DTSTART:${dtStart}`,
+        'RRULE:FREQ=DAILY',
+        `SUMMARY:${appName} - ${sc.name}`,
+        `DESCRIPTION:Checklist: ${steps}`,
+        'BEGIN:VALARM',
+        'TRIGGER:-PT0M',
+        'ACTION:DISPLAY',
+        `DESCRIPTION:${appName} - ${sc.name}`,
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `jadwal-${schedId}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('File kalender (.ics) diunduh. Buka file untuk memasang alarm HP.', 'success');
+    }
+
+    // =========================================================================
+    // 8. MODAL ADD & EDIT ITEM
+    // =========================================================================
+    function populateItemModalSelects() {
+      const cats = getAllCategories().filter(c => c !== 'Semua');
+      document.getElementById('form-category').innerHTML = cats
+        .map(c => `<option value="${esc(c)}">${esc(c)}</option>`)
+        .join('');
+
+      document.getElementById('form-schedule').innerHTML = state.schedules
+        .map(s => `<option value="${s.id}">${esc(s.name)}</option>`)
+        .join('');
+    }
+
+    function openItemModal(defaultStatus) {
+      populateItemModalSelects();
+      document.getElementById('form-item-id').value = '';
+      document.getElementById('modal-item-title').textContent = defaultStatus === 'Sudah Dibeli'
+        ? 'Tambah Produk yang Sudah Dimiliki'
+        : 'Tambah Wishlist Baru';
+      document.getElementById('form-status').value = defaultStatus || 'Belum Beli';
+      if (activeWishlistCat !== 'Semua') {
+        document.getElementById('form-category').value = activeWishlistCat;
+      }
+      document.getElementById('form-name').value = '';
+      document.getElementById('form-price-text').value = '';
+      document.getElementById('form-short').value = '';
+      document.getElementById('form-benefit').value = '';
+      document.getElementById('form-howto').value = '';
+      document.getElementById('modal-item').classList.remove('hidden');
+    }
+
+    function openEditItemModal(id) {
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+      populateItemModalSelects();
+      document.getElementById('form-item-id').value = item.id;
+      document.getElementById('modal-item-title').textContent = 'Edit Detail Produk';
+      document.getElementById('form-name').value = item.name;
+      document.getElementById('form-category').value = item.category;
+      document.getElementById('form-status').value = item.status;
+      document.getElementById('form-kloter').value = item.kloter || 'Kloter 1';
+      document.getElementById('form-price-text').value = item.priceText || '';
+      document.getElementById('form-schedule').value = (item.schedules && item.schedules[0]) || 'morning';
+      document.getElementById('form-short').value = item.shortDesc || '';
+      document.getElementById('form-benefit').value = item.benefit || '';
+      document.getElementById('form-howto').value = item.howto || '';
+      document.getElementById('modal-item').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function saveItemForm(e) {
+      e.preventDefault();
+      const editId = document.getElementById('form-item-id').value;
+      const name = document.getElementById('form-name').value.trim();
+      const category = document.getElementById('form-category').value;
+      const status = document.getElementById('form-status').value;
+      const kloter = document.getElementById('form-kloter').value;
+      const priceText = document.getElementById('form-price-text').value.trim() || 'Rp25rb';
+      const sched = document.getElementById('form-schedule').value;
+      const shortDesc = document.getElementById('form-short').value.trim();
+      const benefit = document.getElementById('form-benefit').value.trim() || shortDesc;
+      const howto = document.getElementById('form-howto').value.trim() || shortDesc;
+
+      const numMatch = priceText.replace(/\./g, '').match(/\d+/);
+      const priceNum = numMatch ? Number(numMatch[0]) * (priceText.toLowerCase().includes('rb') ? 1000 : 1) : 25000;
+
+      if (editId) {
+        const existing = state.items.find(i => i.id === editId);
+        if (existing) {
+          existing.name = name;
+          existing.category = category;
+          existing.status = status;
+          existing.kloter = kloter;
+          existing.priceNum = priceNum;
+          existing.priceText = priceText;
+          existing.schedules = [sched];
+          existing.shortDesc = shortDesc;
+          existing.benefit = benefit;
+          existing.howto = howto;
+        }
+        showToast(`"${name}" diperbarui.`, 'success');
+      } else {
+        state.items.unshift({
+          id: 'custom-' + Date.now(),
+          name,
+          category,
+          status,
+          kloter,
+          priceNum,
+          priceText,
+          shortDesc,
+          benefit,
+          howto,
+          schedules: [sched],
+          customPhoto: ''
+        });
+        showToast(`"${name}" ditambahkan (${status}).`, 'success');
+      }
+
+      saveAppState();
+      renderStepView();
+      renderWishlistView();
+      closeModal('modal-item');
+    }
+
+    // =========================================================================
+    // 9. REMINDER ENGINE, AUDIO CHIME & NAVIGATION
+    // =========================================================================
+    let audioCtx = null;
+    let lastBellTimestamp = 0;
+
+    function playBellSound(manual = false) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const t = audioCtx.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, t + idx * 0.12);
+          g.gain.setValueAtTime(0.001, t + idx * 0.12);
+          g.gain.exponentialRampToValueAtTime(0.22, t + idx * 0.12 + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, t + idx * 0.12 + 0.3);
+          osc.connect(g);
+          g.connect(audioCtx.destination);
+          osc.start(t + idx * 0.12);
+          osc.stop(t + idx * 0.12 + 0.32);
+        });
+        if (manual) showToast('Suara pengingat aktif.', 'info');
+      } catch (e) {}
+    }
+
+    function requestNotifPermission() {
+      if ('Notification' in window) {
+        Notification.requestPermission().then(p => {
+          showToast(p === 'granted' ? 'Notifikasi browser diizinkan.' : 'Pengingat layar dalam aplikasi tetap aktif.', 'info');
+        });
+      }
+    }
+
+    let dueScheduleId = null;
+    function checkReminders() {
+      if (state.snoozeUntil && Date.now() < state.snoozeUntil) {
+        document.getElementById('reminder-banner').classList.add('hidden');
+        return;
+      }
+      const now = new Date();
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+
+      dueScheduleId = null;
+      for (const s of state.schedules) {
+        if (!s.active || !s.daily) continue;
+        const [h, m] = s.time.split(':').map(Number);
+        const sMins = h * 60 + m;
+        if (nowMins >= sMins && nowMins <= sMins + 240) {
+          const list = getStepsForSchedule(s.id);
+          const left = list.filter(it => !state.completedToday[`${s.id}_${it.id}`]).length;
+          if (left > 0) {
+            dueScheduleId = s.id;
+            document.getElementById('rem-time-tag').textContent = s.time;
+            document.getElementById('rem-msg-text').textContent = `${s.name}: masih ada ${left} step belum dicentang.`;
+            document.getElementById('reminder-banner').classList.remove('hidden');
+
+            if (Date.now() - lastBellTimestamp > 10 * 60 * 1000) {
+              lastBellTimestamp = Date.now();
+              playBellSound(false);
+              if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification(state.appTitle || 'otw karina 2027', {
+                  body: `${s.name}: masih ada ${left} step belum selesai.`,
+                  icon: state.customAppIcon || createDefaultKarinaAvatar()
+                });
+              }
+            }
+            return;
+          }
+        }
+      }
+      document.getElementById('reminder-banner').classList.add('hidden');
+    }
+
+    function jumpToDueSchedule() {
+      if (dueScheduleId) {
+        activeStepTime = dueScheduleId;
+        switchTab('step');
+      }
+    }
+
+    function snoozeReminder() {
+      state.snoozeUntil = Date.now() + 15 * 60 * 1000;
+      saveAppState();
+      document.getElementById('reminder-banner').classList.add('hidden');
+      showToast('Diingatkan kembali 15 menit lagi.', 'info');
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`view-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        if (btn.dataset.nav === tab) {
+          btn.classList.add('bg-red-600/20', 'text-red-400');
+          btn.classList.remove('text-slate-400');
+        } else {
+          btn.classList.remove('bg-red-600/20', 'text-red-400');
+          btn.classList.add('text-slate-400');
+        }
+      });
+
+      if (tab === 'step') renderStepView();
+      if (tab === 'wishlist') renderWishlistView();
+      if (tab === 'settings') renderSettingsView();
+    }
+
+    function copyBackupJSON() {
+      const ta = document.createElement('textarea');
+      ta.value = JSON.stringify(state);
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Kode backup JSON tersalin ke clipboard.', 'success');
+    }
+
+    function openRestoreModal() {
+      document.getElementById('modal-restore').classList.remove('hidden');
+    }
+
+    function applyRestoreJSON() {
+      try {
+        const parsed = JSON.parse(document.getElementById('restore-textarea').value.trim());
+        if (!parsed.items || !parsed.schedules) throw new Error();
+        state = parsed;
+        saveAppState();
+        syncProfileAndManifest();
+        renderStepView();
+        renderWishlistView();
+        renderSettingsView();
+        closeModal('modal-restore');
+        showToast('Data berhasil dipulihkan.', 'success');
+      } catch (e) {
+        showToast('Format JSON tidak valid.', 'error');
+      }
+    }
+
+    function resetAllFactory() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(INITIAL_DATA));
+      saveAppState();
+      syncProfileAndManifest();
+      renderStepView();
+      renderWishlistView();
+      renderSettingsView();
+      showToast('Semua data kembali ke pengaturan awal.', 'info');
+    }
+
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toast-box');
+      const el = document.createElement('div');
+      const style = type === 'success'
+        ? 'bg-emerald-950/95 border-emerald-500/50 text-emerald-100'
+        : type === 'error'
+        ? 'bg-red-950/95 border-red-500/50 text-red-100'
+        : 'bg-slate-900/95 border-blue-500/40 text-white';
+      el.className = `${style} border px-3.5 py-2.5 rounded-2xl text-xs font-bold shadow-xl backdrop-blur-md transition-opacity duration-300`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    function showToastWithUndo(msg) {
+      const box = document.getElementById('toast-box');
+      box.innerHTML = '';
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto bg-slate-900/95 border border-red-500/60 text-white px-3.5 py-2.5 rounded-2xl text-xs font-bold shadow-2xl backdrop-blur-md flex items-center justify-between gap-3 transition-opacity duration-300';
+      el.innerHTML = `
+        <span class="truncate">${esc(msg)}</span>
+        <button onclick="undoLastStatusChange(); this.parentElement.remove();" class="px-2.5 py-1 rounded-xl bg-red-600 text-white text-[11px] font-extrabold shrink-0">
+          Batalkan
+        </button>
+      `;
+      box.appendChild(el);
+      setTimeout(() => {
+        if (el.parentElement) {
+          el.style.opacity = '0';
+          setTimeout(() => el.remove(), 300);
+        }
+      }, 6000);
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      syncProfileAndManifest();
+      updateTopStats();
+      renderStepView();
+      renderWishlistView();
+      renderSettingsView();
+      checkReminders();
+      setInterval(checkReminders, 30000);
+    });
+  </script>
+</body>
+</html>
